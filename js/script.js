@@ -308,6 +308,7 @@ $(document).ready(function() {
     // MINIATURAS DINAMICAS    
     const mascheraMin = [
         "maschera_in_1.webp",
+        "maschera_in_1b.gif",
         "maschera_in_2.mp4",
         "maschera_in_3.webp",
         "maschera_in_4.webp",
@@ -316,6 +317,8 @@ $(document).ready(function() {
         "maschera_in_7.webp",
         "maschera_in_8.webp",
         "maschera_in_9.webp",
+        "maschera_in_9b.mp4",
+        "maschera_in_9c.webp",
         "maschera_in_10.webp",
         "maschera_in_11.webp",
         "maschera_in_12.webp",
