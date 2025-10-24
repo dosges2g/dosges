@@ -340,6 +340,21 @@ $(document).ready(function() {
         "dualitat_in_4.webp"
     ];
 
+    const amasMin = [
+        "amas_in_1.webp",
+        "amas_in_2.webp",
+        "amas_in_3.webp",
+        "amas_in_4.webp",
+        "amas_in_5.webp",
+        "amas_in_6.webp",
+        "amas_in_7.webp",
+        "amas_in_8.webp",
+        "amas_in_9.webp",
+        "amas_in_10.webp",
+        "amas_in_11.webp",
+        "amas_in_12.webp"
+    ];
+
     const mochaMin = [
         "mocha_in_1.webp",
         "mocha_in_2.mp4",
@@ -461,6 +476,8 @@ $(document).ready(function() {
                 return pocacpocMin;
             case 'rif':
                 return rifMin;
+            case 'amas':
+                return amasMin;
             default:
                 return [];
         }
