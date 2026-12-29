@@ -30,7 +30,7 @@
                   Para que en FULLSCREEN ocupe las dos columnas:
                   ['media/projects/libeen/libeen_in_4.mp4', 'full']
    ========================================================== */
-window.PROJECTS_ORDER = ['maschera', 'carrot', 'udit', 'amas', 'libeen', 'bigtoys', 'loewe', 'triza'];
+window.PROJECTS_ORDER = ['maschera', 'carrot', 'canva', 'udit', 'amas', 'libeen', 'bigtoys', 'loewe', 'triza'];
 window.PROJECTS = {
     maschera: {
         name: 'MASCHERA',
@@ -114,6 +114,44 @@ window.PROJECTS = {
             'media/projects/carrot/carrot_in_12.webp',
             'media/projects/carrot/carrot_in_13.webp',
             'media/projects/carrot/carrot_in_14.webp'
+        ]
+    },
+
+    canva: {
+        name: 'CANVA',
+        cats: 'ADVERTISING',
+        tags: [['ADVERTISING', 'CMP'], ['CAMPAIGN', 'BT'], ['TECHOLOGY']],
+        intro: [
+            'CANVA. HAY COSAS QUE NO DEBERÍAN CAMBIAR.',
+            'A CAMPAIGN THAT CELEBRATES SPANISH CULTURE, LITTLE BUSINESSES, HABITS AND OUR PARTICULAR WAY TO BE.'
+        ],
+        texts: [
+            'Under the creative platform “Bring Out the Best in You,” we developed a campaign for Canva Spain built around a key idea: Canva isn’t here to change what’s authentic, but to give you more tools.',
+            'From that tension emerged a campaign that celebrates everything that’s part of our everyday culture and shows how Canva can help enhance it without erasing its essence.',
+            'Featuring Joaquín Reyes, we created a relatable, humorous, and deeply local world where the tool integrates naturally into quintessentially Spanish situations.',
+            'The project was rolled out through three audiovisual pieces, each set in a different everyday context, with 30-second, 20-second, and 10-second adaptations, social media posts, PerMar content, and a system of digital adaptations designed to bring the campaign to various formats and touchpoints.'
+        ],
+        credits: [
+            ['DATE', '05.2026'],
+            ['AREAS', 'ADVERTISING, ART DIRECTION, AUDIOVISUAL'],
+            ['MEDIA', 'DIGITAL, OOH, RADIO, SOCIALS'],
+            ['ROLE', 'ART DIRECTION, CREATIVE CREW, DESIGNER']
+        ],
+        media: [
+            'https://media.dosges.work/media/projects/canva/01.mp4',
+            'media/projects/canva/02.webp',
+            'media/projects/canva/03.webp',
+            'media/projects/canva/04.mp4',
+            'media/projects/canva/05.webp',
+            'media/projects/canva/06.mp4',
+            'media/projects/canva/07.mp4',
+            'media/projects/canva/08.mp4',
+            'https://media.dosges.work/media/projects/canva/10.mp4',
+            'media/projects/canva/11.mp4',
+            'media/projects/canva/12.mp4',
+            'media/projects/canva/13.mp4',
+            'media/projects/canva/11.mp4',
+            'media/projects/canva/15.webp',
         ]
     },
 

@@ -60,22 +60,25 @@ window.AV_PROJECTS = [
         ]
     },
     {
-        clip: 'media/av/av_bibo.mp4',
-        link: 'https://vimeo.com/1034012529',
+        clip: 'media/projects/canva/01.mp4',
         info: [
-            ['NAME', 'BREATHE IN, BREATHE OUT'],
-            ['CLIENT', '180 MADRID']
+            ['NAME', 'HAY COSAS QUE NO DEBERÍAN CAMBIAR'],
+            ['CLIENT', 'CANVA']
         ],
         work: [
-            ['DATE', '10.2024'],
-            ['AREAS', ['FILMING', 'EDITING']],
-            ['TOOL', 'FUJIFILM X-S10'],
-            ['EDITING', 'DAVINCI']
+            ['DATE', '03.2026'],
+            ['AREAS', ['CREATIVE CREW']]
         ],
         credits: [
-            ['DANCERS', ['JESUS GALLEGO', 'PAULA INFANTES', 'ARIADNA ZAITEGUI']],
-            ['MUSIC', 'DREYMA'],
-            ['SPACE', '180 MADRID']
+            ['PRODUCTION COMPANY', 'POSSIBLE'],
+            ['EXECUTIVE PRODUCER', 'CRISTINA PINEDA'],
+            ['DIRECTOR', 'PABLO ARREBA'],
+            ['PRODUCER', 'COVADONGA FERNANDEZ-CASTAÑO'],
+            ['DOP', 'JORGE ROIG'],
+            ['EDITOR', 'PABLO ARCE'],
+            ['HERO', 'JOAQUIN REYES'],
+            ['CREATIVE AGENCY', 'BIG TOYS'],
+
         ]
     },
     {
@@ -123,6 +126,164 @@ window.AV_PROJECTS = [
             ['EDITING', 'AFTER EFFECTS']
         ],
         credits: []
+    },
+    {
+        clip: 'media/projects/carrot/carrot_in_7.mp4',
+        info: [
+            ['NAME', 'ENJOY REAL FOOD'],
+            ['CLIENT', 'CARROT']
+        ],
+        work: [
+            ['DATE', '07.2026'],
+            ['AREAS', ['CREATIVE IDEA', 'SCRIPT', 'EDIT', 'COLOR']],
+            ['TOOL', 'SONY FX6'],
+            ['EDITING', 'DAVINCI']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+            ['DOP', 'FINI MAZA'],
+            ['VOICEOVER', 'JESS FISHER'],
+            ['LOCATION', 'MIAMI']
+        ]
+    },
+    {
+        clip: 'https://media.dosges.work/media/av/east.mp4',
+        info: [
+            ['NAME', 'EAST VILLAGE'],
+            ['CLIENT', 'SKINNY LOUIE']
+        ],
+        work: [
+            ['DATE', '06.2026'],
+            ['AREAS', ['CREATIVE IDEA', 'SCRIPT', 'ASSISTANT DIRECTOR', 'EDIT', 'COLOR']],
+            ['TOOL', 'SONY FX6'],
+            ['EDITING', 'DAVINCI']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+            ['DOP', 'FINI MAZA'],
+            ['LOCATION', 'MIAMI']
+        ]
+    },
+    {
+        clip: 'https://media.dosges.work/media/av/gall.mp4',
+        info: [
+            ['NAME', 'PARK SLOPE'],
+            ['CLIENT', 'SKINNY LOUIE']
+        ],
+        work: [
+            ['DATE', '07.2026'],
+            ['AREAS', ['CREATIVE IDEA', 'SCRIPT', 'DIRECTION', 'EDIT', 'COLOR']],
+            ['TOOL', 'SONY FX6'],
+            ['EDITING', 'DAVINCI']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+            ['DOP', 'FINI MAZA'],
+            ['LOCATION', 'MIAMI']
+        ]
+    },
+    {
+        clip: 'https://media.dosges.work/media/av/hotel.mp4',
+        info: [
+            ['NAME', 'LAUDERDALE'],
+            ['CLIENT', 'SKINNY LOUIE']
+        ],
+        work: [
+            ['DATE', '08.2026'],
+            ['AREAS', ['CREATIVE IDEA', 'SCRIPT', 'ASSISTANT DIRECTOR', 'EDIT', 'COLOR']],
+            ['TOOL', 'SONY FX6'],
+            ['EDITING', 'DAVINCI']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+            ['DOP', 'FINI MAZA'],
+            ['LOCATION', 'MIAMI']
+        ]
+    },
+    {
+        clip: 'https://media.dosges.work/media/av/penn.mp4',
+        info: [
+            ['NAME', 'PENN STATION'],
+            ['CLIENT', 'SKINNY LOUIE']
+        ],
+        work: [
+            ['DATE', '09.2026'],
+            ['AREAS', ['CREATIVE IDEA', 'EDIT', 'COLOR']],
+            ['TOOL', 'SONY FX6'],
+            ['EDITING', 'DAVINCI']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+            ['DOP', 'FINI MAZA'],
+            ['LOCATION', 'NEW YORK']
+        ]
+    },
+    {
+        clip: 'https://media.dosges.work/media/av/east.mp4',
+        info: [
+            ['NAME', 'UPPER EAST SIDE'],
+            ['CLIENT', 'SKINNY LOUIE']
+        ],
+        work: [
+            ['DATE', '07.2026'],
+            ['AREAS', ['CREATIVE IDEA', 'EDIT', 'COLOR']],
+            ['TOOL', 'SONY FX6'],
+            ['EDITING', 'DAVINCI']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+            ['DOP', 'FINI MAZA'],
+            ['LOCATION', 'NEW YORK']
+        ]
+    },
+    {
+        clip: 'media/av/av_bibo.mp4',
+        link: 'https://vimeo.com/1034012529',
+        info: [
+            ['NAME', 'BREATHE IN, BREATHE OUT'],
+            ['CLIENT', '180 MADRID']
+        ],
+        work: [
+            ['DATE', '10.2024'],
+            ['AREAS', ['FILMING', 'EDITING']],
+            ['TOOL', 'FUJIFILM X-S10'],
+            ['EDITING', 'DAVINCI']
+        ],
+        credits: [
+            ['DANCERS', ['JESUS GALLEGO', 'PAULA INFANTES', 'ARIADNA ZAITEGUI']],
+            ['MUSIC', 'DREYMA'],
+            ['SPACE', '180 MADRID']
+        ]
+    },
+    {
+        clip: 'https://media.dosges.work/media/av/mtv.mp4',
+        info: [
+            ['NAME', 'BAÑO DE REALIDAD'],
+            ['CLIENT', 'MTV']
+        ],
+        work: [
+            ['DATE', '05.2025'],
+            ['AREAS', ['CASE STUDY', 'EDIT', 'MOTION GRAPHICS']],
+            ['EDITING', 'AFTER EFFECTS']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+        ]
+    },
+    {
+        clip: 'https://media.dosges.work/media/av/udit.mp4',
+        info: [
+            ['NAME', 'LA ATÍPICA UNIVERSIDAD'],
+            ['CLIENT', 'UDIT']
+        ],
+        work: [
+            ['DATE', '02.2025'],
+            ['AREAS', ['CASE STUDY', 'EDIT', 'MOTION GRAPHICS']],
+            ['EDITING', 'AFTER EFFECTS']
+        ],
+        credits: [
+            ['CREATIVE TEAM', 'BIG TOYS AGENCY'],
+        ]
     },
     
 ];
