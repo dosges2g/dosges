@@ -15,6 +15,21 @@
     
     <body>
 
+        <script>
+            /* venimos de un fundido de color: la página arranca tapada con la misma capa */
+            try {
+                var fadeColor = sessionStorage.getItem('dosgesFade');
+                if (fadeColor) {
+                    sessionStorage.removeItem('dosgesFade');
+                    var cover = document.createElement('div');
+                    cover.id = 'theme-fade';
+                    cover.className = 'show arrive';
+                    cover.style.backgroundColor = fadeColor;
+                    document.body.appendChild(cover);
+                }
+            } catch (e) {}
+        </script>
+
         <main>
           <div id="dosges">
             <a><span>DOSGES</span></a>
@@ -25,11 +40,24 @@
           </div>
           <div id="menu">
             <a id="projs" style="text-decoration-color: transparent;"><span>&nbsp;PROJECTS&nbsp;</span></a>
-            <a id="playgr" style="text-decoration-color: transparent;"><span>&nbsp;PLAYGROUND&nbsp;</span></a>
+            <div id="skill-menu">
+              <div class="skills-col">
+                <a class="skill-btn strike" data-skill-btn="motion-graphics"><span>MOTION GRAPHICS</span></a>
+                <a class="skill-btn strike" data-skill-btn="art-direction"><span>ART DIRECTION</span></a>
+                <a class="skill-btn strike" data-skill-btn="photo"><span>PHOTO</span></a>
+              </div>
+              <div class="skills-col">
+                <a class="skill-btn strike" data-skill-btn="branding"><span>BRANDING</span></a>
+                <a class="skill-btn strike" data-skill-btn="editorial"><span>EDITORIAL</span></a>
+                <a class="skill-btn strike" data-skill-btn="websites"><span>WEBSITES</span></a>
+              </div>
+            </div>
             <a id="av" style="text-decoration-color: transparent;"><span>&nbsp;AUDIOVISUAL&nbsp;</span></a>
-            <a id="abt" style="pointer-events: none;"><span>&nbsp;ABOUT&nbsp;</span></a><br>
-            <a href="mailto:gagographic@gmail.com"><span class="abtlinks">mail</span></a>
-            <a href="https://www.instagram.com/dosges_/"><span class="abtlinks">insta</span></a>
+            <div id="menu-about">
+              <a id="abt" style="pointer-events: none;"><span>&nbsp;ABOUT&nbsp;</span></a>
+              <a href="mailto:gagographic@gmail.com"><span class="abtlinks">mail</span></a>
+              <a href="https://www.instagram.com/dosges_/"><span class="abtlinks">insta</span></a>
+            </div>
           </div>  
             
 

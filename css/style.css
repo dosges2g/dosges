@@ -1,19 +1,16 @@
 @font-face { 
-    src: url(fonts/NeueMontreal-Regular.otf); 
+    src: url(fonts/NeueMontreal-Regular.woff2); 
     font-family: 'reg'; 
 }
 @font-face { 
-    src: url(fonts/NeueMontreal-Bold.otf); 
+    src: url(fonts/NeueMontreal-Bold.woff2); 
     font-family: 'bold'; 
 }
 @font-face { 
-    src: url(fonts/NeueMontreal-Medium.otf); 
+    src: url(fonts/NeueMontreal-Medium.woff2); 
     font-family: 'mid'; 
 }
-@font-face { 
-    src: url(fonts/NeueMontreal-Regular.otf); 
-    font-family: 'light'; 
-}
+
 
 
 
@@ -31,6 +28,9 @@
 :root {
     --mono: "Overpass Mono", monospace;
     --b: #ebebe9;
+    --t: #000;         /* color de texto */
+    --gap: .5rem;      /* separación entre columnas de la rejilla de 12 */
+    --margin: 1.5rem;  /* margen exterior de la web */
 }
 
 main {
@@ -78,50 +78,246 @@ a span {
 #menu {
     position: fixed;
     top: 0;
+    left: 0;
     right: 0;
-    margin: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    margin: var(--margin);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gap);
+    align-items: start;
     z-index: 100;
+    pointer-events: none; /* la barra no bloquea clicks; sus botones sí */
 }
+#menu > * {
+    pointer-events: auto;
+    grid-row: 1;
+}
+#projs  { grid-column: 3; }
+#av     { grid-column: 5; }
+#skill-menu { grid-column: 9 / 13; }
+/* los &nbsp; alargan el tachado; esto alinea el texto con la columna */
+#projs, #av, #playgr { margin-left: -.6em; }
+#abt { margin-right: -.6em; }
+
 #projs, #playgr, #av, #abt {
     text-decoration: line-through;
     text-decoration-thickness: 1.5px;
-    text-decoration-color: #000;
+    text-decoration-color: var(--menu-ink, #000);
     transition: text-decoration-color .8s ease;
     cursor: pointer;
+    justify-self: start;
 }
-#av {
-    margin-bottom: 19rem;
-}
-#index {
+
+/* ABOUT fijo a media altura a la derecha */
+#menu-about {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    margin: 3rem 4rem;
+    top: 50%;
+    right: var(--margin);
+    transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    width: 80vw;
-    z-index: 10;
+    align-items: flex-end;
+    row-gap: .3rem;
 }
-#index a span {
-    flex: 0 0 15%;
+
+/* botones con tachado: skills */
+.strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color .8s ease, opacity .6s ease;
+    cursor: pointer;
 }
-#index a span:nth-child(2) {
-    text-wrap: nowrap;
+.strike.active {
+    text-decoration-color: var(--menu-ink, #000);
+}
+
+/* SKILLS en el menú: dos columnas, la 9 y la 11 de la rejilla */
+#skill-menu {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: var(--gap);
+}
+.skills-col {
     display: flex;
-    justify-content: flex-start;
-    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
 }
-#index a span:last-child {
-    display: flex;
-    justify-content: flex-end;
+.skills-col:first-child { grid-column: 1 / 3; }
+.skills-col:last-child  { grid-column: 3 / 5; }
+.skill-btn span {
+    line-height: 1.6;
+    white-space: nowrap;
 }
+.skill-btn.active {
+    pointer-events: none;
+}
+
+/* PROJECTS: tachado y sin clic en el home; destachado en una skill */
+body.view-gallery:not(.skill-open):not(.proj-open) #projs {
+    pointer-events: none;
+}
+body.skill-open #projs {
+    text-decoration-color: transparent;
+}
+
+/* degradado bajo el menú para que se lea al hacer scroll */
+#topfade {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 11rem;
+    background: linear-gradient(to bottom, var(--b) 0%, var(--b) 50%, rgba(235, 235, 233, 0) 100%);
+    pointer-events: none;
+    z-index: 99;
+}
+
 [data-project] {
     overflow: hidden;
     white-space: nowrap;
+}
+/* HOME */
+body.view-gallery #gallery {
+    display: flex;
+}
+body.view-gallery #topfade {
+    display: block;
+}
+/* con un proyecto abierto desaparece todo lo del home */
+body.proj-open #gallery,
+body.proj-open #topfade,
+body.skill-open #gallery,
+body.proj-open #skill-view {
+    display: none;
+}
+/* la capa de portada (#cover2) solo sirve con un proyecto abierto:
+   fuera de ahí sumaba una pantalla vacía al final del scroll */
+body.view-gallery:not(.proj-open) #cover2 {
+    display: none;
+}
+/* entrando con un # en la URL: la galería no asoma antes de tiempo */
+body.boot-hash #gallery {
+    visibility: hidden;
+}
+
+/* GALLERY */
+#gallery {
+    display: none;
+    flex-direction: column;
+    row-gap: 3.5rem;
+    padding: 13rem var(--margin) 8rem var(--margin);
+    position: relative;
+    z-index: 5;
+}
+.g-proj {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gap);
+    row-gap: 1.4rem;
+    transition: opacity .5s ease;
+}
+.g-name {
+    grid-column: 1 / 4;
+    cursor: pointer;
+    justify-content: flex-start;
+    transition: color .3s ease;
+}
+.g-cats {
+    grid-column: 4 / 13;
+    justify-content: flex-start;
+}
+.g-cat1 {
+    display: none; /* solo móvil */
+}
+/* hover sobre el nombre, las categorías o una miniatura: baja todo el proyecto */
+@media (hover: hover) {
+    .g-proj:has(.g-name:hover, .g-cats:hover, .g-thumb:hover) {
+        opacity: .4;
+    }
+}
+/* las miniaturas solo ocupan hasta la columna 10 */
+.g-thumbs {
+    grid-column: 1 / 11;
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    column-gap: .8vw;
+    overflow: hidden;
+}
+.g-thumb {
+    flex: 0 0 auto;
+    height: auto;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity .6s ease;
+}
+.g-thumb.v { width: 5vw; }  /* verticales */
+.g-thumb.h { width: 8vw; }  /* horizontales */
+.g-thumb.show { opacity: 1; }
+.g-thumb.cut { display: none; }
+
+/* VISTA DE SKILL (#photo, #branding...) — la coloca el JS según js/skills-data.js */
+#skill-view {
+    display: none;
+    position: relative;
+    z-index: 5;
+    padding: 14rem var(--margin) 8rem var(--margin);
+}
+body.skill-open #skill-view {
+    display: block;
+}
+.sk-grid {
+    display: none;
+    position: relative;
+}
+.sk-grid.active {
+    display: block;
+}
+.sk-item {
+    position: absolute;
+}
+.sk-item img,
+.sk-item video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* [NOMBRE] encima del archivo */
+.sk-label {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + .45rem);
+    font-size: .62rem;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: var(--t);
+}
+
+/* PROYECTO ABIERTO DESDE GALLERY: sin cover, contenido arriba del todo */
+.fullProj.direct .fr1 {
+    margin-top: 1rem;
+}
+
+/* capa temporal para la animación de miniaturas home -> proyecto */
+.fly-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 160; /* las miniaturas que vuelan, por encima de las celdas */
+}
+.fly-thumb {
+    position: fixed;
+    object-fit: cover;
+    transition: left 1s cubic-bezier(.76, 0, .24, 1),
+                top 1s cubic-bezier(.76, 0, .24, 1),
+                width 1s cubic-bezier(.76, 0, .24, 1),
+                height 1s cubic-bezier(.76, 0, .24, 1),
+                opacity .6s ease;
 }
 
 
@@ -160,7 +356,7 @@ a span {
     height: 100%;
     position: fixed;
     top: 0;
-    z-index: 8;
+    z-index: 150; /* por encima de todo (menú, info, textos fijos...) */
     pointer-events: none;
     display: none;
 }
@@ -238,6 +434,30 @@ a span {
     align-items: center;
     z-index: 11;
 }
+/* botón SOUND ON / OFF sobre el vídeo del overlay */
+#sound-btn,
+#sk-sound {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    z-index: 60;
+    background: none;
+    border: 0;
+    padding: .6rem 1rem;
+    font-family: 'bold';
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #ff0000;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+}
+#sound-btn.show,
+#sk-sound.show {
+    opacity: 1;
+    pointer-events: auto;
+}
 .overlay img,
 .overlay video {
     max-width: 90%;
@@ -248,7 +468,6 @@ a span {
     height: 73%;
     margin-top: 7rem;
     width: auto;
-    cursor: none;
 }
 .title {
     font-family: 'reg';
@@ -384,12 +603,17 @@ section.desarrollo div.proj_txts span {
     flex-direction: row;
     overflow-x: clip;
     width: 100%;
-    padding: 7rem 11rem 0 11rem;
+    padding: 7rem 6rem 0 6rem;
 }
 .fr1 > div {
-    width: 50%;
     display: flex;
     flex-direction: column;
+}
+.fr1 .col-left {
+    width: 60%;
+}
+.fr1 .col-right {
+    width: 40%;
 }
 .fr1 .foto1 {
     width: 100%;
@@ -402,6 +626,9 @@ section.desarrollo div.proj_txts span {
     height: 100vh;
     justify-content: space-between;
     transition: position 0.3s ease-out;
+}
+.texts span {
+    font-size: 9pt;
 }
 video {
     width: 100%;
@@ -544,44 +771,227 @@ video {
 #audiov {
     display: none;
 }
-#audiov .fr1 {
-    margin: 0;
-}
-.blankspace {
-    height: 90vh;
-    width: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-}
-.blankspace .credits {
-    padding: 0rem 0rem 8rem 0rem;
-    width: 100%;
-}
-#rowsAnim {
-    position: absolute;
+body.page-av #menu-about {
     top: 0;
+    transform: none;
+    margin-top: var(--margin);
+}
+body.page-av #topfade {
+    display: block;
+    height: 8rem;
+}
+
+/* info del vídeo: 3 primeras columnas del grid */
+#av-info-wrap {
+    position: fixed;
+    top: 8.6rem;
     left: 0;
-    width: 100%;
-    height: 100vh; 
-    z-index: 10; 
+    right: 0;
+    margin: 0 var(--margin);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gap);
     pointer-events: none;
-    overflow: hidden; 
+    z-index: 100;
 }
-.row {
-    width: 100%;
-    height: 10%; 
-    background-color: var(--b);
-    transition: height 0.7s ease; 
-}
-.av-proj {
+#av-info {
+    grid-column: 1 / 4;
     display: flex;
     flex-direction: column;
-    row-gap: .7rem;
+    row-gap: 2.4rem;
 }
-#avfirstvid video {
+.avi-row {
+    display: grid;
+    /* etiqueta = 1 columna del grid; valor = las otras 2 */
+    grid-template-columns: calc((100% - 2 * var(--gap)) / 3) 1fr;
+    column-gap: var(--gap);
+    align-items: start;
+}
+.avi-label {
+    text-align: right;
+    color: #a9a9a9;
+    overflow: hidden;
+}
+.avi-value {
+    padding-left: 1.75rem;
+}
+.avi-line {
+    display: block;
+    overflow: hidden;
+    line-height: 1.4;
+}
+.avi-line > span {
+    display: inline-block;
+    white-space: nowrap;
+    transform: translateY(100%);
+    transition: transform .5s ease;
+}
+.avi-value .avi-line > span {
+    white-space: normal;
+}
+#av-info.in .avi-line > span {
+    transform: translateY(0);
+}
+
+/* cuadrícula de clips: de la columna 4 a la 12 */
+#av-grid-wrap {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gap);
+    padding: 8.6rem var(--margin) 6rem var(--margin);
+}
+#av-grid {
+    grid-column: 4 / 13;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+}
+.av-meta,
+#av-intro {
+    display: none; /* solo en móvil */
+}
+.av-item {
+    display: block;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+.av-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(1);
+    transition: filter .5s ease;
+    cursor: pointer;
+}
+.av-item.active video {
+    filter: none;
+}
+.av-item::after {
+    /* en vez de bajar la opacidad del vídeo (Chrome en Mac deja franjas),
+       se pone encima una capa del color de fondo al 50% */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--b);
     opacity: 0;
-    transition: opacity 1.6s ease;
+    transition: opacity .5s ease;
+    pointer-events: none;
+}
+.av-item.dim::after {
+    opacity: .5;
+}
+
+/* AUDIOVISUAL EN OSCURO (solo esta página) */
+body.page-av {
+    --b: #0a0a0a;              /* fondo y celdas de las animaciones */
+    --t: #fffbf7;              /* texto */
+    background-color: #0a0a0a;
+}
+html:has(body.page-av) {
+    background-color: #0a0a0a; /* también el "rebote" del scroll */
+}
+/* Chrome en Mac pinta los negros con un tono distinto según la capa
+   cuando hay vídeos; con el fondo como capa propia, el tono es uniforme */
+body.page-av::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-color: #0a0a0a;
+    z-index: -1;
+    will-change: transform;
+    pointer-events: none;
+}
+body.page-av a,
+body.page-av #menu-ph a {
+    color: #fffbf7;
+}
+body.page-av #av {
+    text-decoration-color: var(--menu-ink, #fffbf7); /* tachado de la sección activa */
+}
+body.page-av #topfade {
+    background: linear-gradient(to bottom, #0a0a0a 0%, #0a0a0a 50%, rgba(10, 10, 10, 0) 100%);
+}
+body.page-av .avi-value {
+    color: #fffbf7;
+}
+body.page-av .avi-label {
+    color: #6b6b6b;
+}
+body.page-av .av-item {
+    border: 1px solid #545454;
+    transition: border-color .3s ease;
+}
+body.page-av .av-item.dim {
+    border-color: #2f2f2f; /* el mismo gris "al 50%" sobre el fondo */
+}
+body.page-av .av-item.active {
+    border-color: #aa002d;
+}
+
+/* TRANSICIÓN DE FONDO entre audiovisual y el resto:
+   capa a pantalla completa del color de destino que funde con ease-in-out */
+#theme-fade {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    opacity: 0;
+    pointer-events: auto;
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(.65, 0, .35, 1);
+}
+#theme-fade.show {
+    opacity: 1;
+}
+#theme-fade {
+    will-change: opacity; /* siempre en su propia capa: mismo tono en las dos páginas */
+}
+#theme-fade.arrive {
+    transition-duration: .8s;
+}
+
+/* reproductor de YouTube / Vimeo en overlay */
+#av-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+    cursor: pointer;
+}
+#av-modal.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.av-modal-frame {
+    /* 80% de la pantalla, siempre en 16:9 */
+    width: min(80vw, calc(80vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: #000;
+    cursor: default;
+}
+.av-modal-frame video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain; /* el vídeo entero, sin recortar, dentro del marco 16:9 */
+    background: #000;
+}
+.av-modal-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+html.av-modal-on,
+html.av-modal-on body {
+    overflow: hidden; /* sin scroll mientras está abierto */
 }
 
 
@@ -668,6 +1078,35 @@ video {
     width: 20%;
     right: 12vw;
 }
+/* textos del about en "diferencia": se invierten al pasar sobre la foto,
+   igual que DOSGES y la hora. El color se elige para que sobre el fondo
+   (#ebebe9) se vea como antes: blanco -> casi negro, etc. */
+body:has(#about)::before {
+    /* fondo con el que se mezclan los textos en toda la página (también al hacer scroll) */
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-color: var(--b);
+    z-index: -1;
+    pointer-events: none;
+}
+#about .ab-info span,
+#about .imprint span {
+    mix-blend-mode: difference;
+    color: #fff;                 /* sobre el fondo se ve casi negro */
+}
+#about .imprint span {
+    color: #393939;              /* sobre el fondo se ve #b2b2b2, como antes */
+}
+#about .imp span {
+    color: #757575;              /* sobre el fondo se ve #767676, como antes */
+}
+#about .gito i {
+    mix-blend-mode: difference;
+}
+#about .gito i path {
+    fill: #fff;
+}
 .abtlinks {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -693,32 +1132,27 @@ video {
 }
 main #menu-ph #menu-ph-btn-close {
     display: none;
-    color: var(--b);
-}
-.index-ph {
-    display: none;
+    color: var(--t);
 }
 .bte-ph {
     display: none;
 }
-#av-ph {
-    display: none;
-    flex-direction: column;
-    justify-content: flex-start;
-}
-.av-ph-top {
-    position: sticky;
-    top: 0;
-    padding: 6rem 0 2rem 0;
-    width: 100%;
-    z-index: 30;
-    background-color: var(--b);
-}
-.av-ph-all {
-    margin-top: 8rem;
-}
 .ab-bottom {
     display: none;
+}
+/* capa sobre la web con el menú de móvil abierto */
+#menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .15);
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+}
+#menu-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
 }
 .gito i {
     width: .7rem;
@@ -731,6 +1165,248 @@ main #menu-ph #menu-ph-btn-close {
     color: #767676;
 }
 
+
+/* MENÚ SUPERIOR SIN FONDO
+   Los textos van en "diferencia": se ven siempre del color opuesto a lo que
+   tengan debajo (blanco sobre el fondo claro = casi negro, sobre una foto oscura =
+   claro). Con el ratón en la zona del menú, el resto de la web baja al 30%
+   con una capa del color de fondo (#menu-dim, la pone el JS). */
+#topfade {
+    display: none !important;
+}
+/* fondo como capa propia: con él se mezclan los textos en diferencia */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-color: var(--b);
+    z-index: -1;
+    pointer-events: none;
+}
+#dosges,
+#menu-ph {
+    mix-blend-mode: difference;
+}
+html body #dosges a,
+html body #menu-ph a,
+html body main #menu-ph #menu-ph-btn-close {
+    color: #fff;
+}
+/* visor de imágenes de un proyecto abierto: queda por encima del menú,
+   y el menú no se puede usar (así las miniaturas no chocan con él) */
+body.overlay-open #menu,
+body.overlay-open #dosges,
+body.overlay-open #menu-ph {
+    z-index: 3; /* por debajo del proyecto (.page2, z-index 4) */
+    pointer-events: none;
+}
+body.overlay-open #menu > *,
+body.overlay-open #menu a {
+    pointer-events: none;
+}
+#menu-dim {
+    position: fixed;
+    inset: 0;
+    background-color: var(--b);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 99; /* por encima de todo menos del menú (100) */
+    transition: opacity .4s ease;
+}
+body.menu-focus #menu-dim {
+    opacity: .7; /* capa al 70% = la web se ve al 30% */
+}
+#av-info-wrap {
+    z-index: 98; /* la ficha de audiovisual también se atenúa */
+}
+@media screen and (min-width: 769px) {
+    :root {
+        --menu-ink: #fff; /* tachados en diferencia */
+    }
+    #menu {
+        mix-blend-mode: difference;
+    }
+    html body #menu a {
+        color: #fff;
+    }
+    /* ratón en el menú: el resto se atenúa y el menú deja de invertirse
+       para verse en sólido, al 100% y por encima de todo */
+    body.menu-focus #menu,
+    body.menu-focus #dosges {
+        mix-blend-mode: normal;
+    }
+    html body.menu-focus #menu a,
+    html body.menu-focus #dosges a {
+        color: var(--t);
+    }
+    body.menu-focus {
+        --menu-ink: var(--t);
+    }
+}
+
+
+/* FULLSCREEN MODE (botón dentro de un proyecto; lo crea el JS)
+   Cambia la forma de ver el proyecto, no el contenido. */
+:root {
+    --fs-gap: .35rem;  /* espacio entre fotos en las dos columnas */
+}
+#fs-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+#fs-btn {
+    /* el JS lo coloca a la misma distancia de AUDIOVISUAL que de las skills */
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-top: var(--margin);
+    padding: .5rem .7rem;
+    background-color: #000;
+    color: #fff;
+    border: 1px solid #000;
+    letter-spacing: .12em;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 1s cubic-bezier(.76, 0, .24, 1),
+                background-color .8s ease, color .8s ease, border-color .8s ease,
+                opacity .5s ease, visibility .5s;
+}
+/* aparece un rato después del resto del proyecto (el JS pone fs-ready) */
+body.proj-open.fs-ready #fs-btn {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.fs-mask {
+    display: block;
+    overflow: hidden;
+}
+.fs-label {
+    display: block;
+    font-size: 10pt; /* un pelín más pequeña que el menú (11pt) */
+    transition: transform .26s ease;
+}
+@media screen and (max-width: 1090px) {
+    .fs-label {
+        font-size: 8.25pt; /* aquí el menú baja a 9pt */
+    }
+}
+/* esquinas */
+.fs-c {
+    position: absolute;
+    width: .6rem;
+    height: .6rem;
+    border: 0 solid #9a9a9a;
+    transition: border-color .8s ease;
+    pointer-events: none;
+}
+.fs-c.tl { top: -.5rem;    left: -.5rem;  border-top-width: 1px;    border-left-width: 1px; }
+.fs-c.tr { top: -.5rem;    right: -.5rem; border-top-width: 1px;    border-right-width: 1px; }
+.fs-c.bl { bottom: -.5rem; left: -.5rem;  border-bottom-width: 1px; border-left-width: 1px; }
+.fs-c.br { bottom: -.5rem; right: -.5rem; border-bottom-width: 1px; border-right-width: 1px; }
+body.fs-on #fs-btn {
+    background-color: transparent;
+    color: #fffbf7;
+    border-color: #fffbf7;
+}
+body.fs-on .fs-c {
+    border-color: #fffbf7;
+}
+/* con el visor de imágenes abierto, el botón también queda debajo */
+body.overlay-open #fs-wrap {
+    z-index: 3;
+}
+
+/* colores: oscuro, como audiovisual */
+body,
+body::before {
+    transition: background-color .8s ease;
+}
+body.fs-on {
+    --b: #0a0a0a;
+    --t: #fffbf7;
+}
+html:has(body.fs-on) {
+    background-color: #0a0a0a;
+}
+body.fs-on .fullProj,
+body.fs-on .fullProj a,
+body.fs-on .pretitle {
+    color: var(--t);
+}
+/* nombre del siguiente proyecto: claro en fullscreen */
+body.fs-on .title.title2txt {
+    color: var(--t) !important;
+    mix-blend-mode: normal;
+}
+body.fs-on .title.title2txt:hover {
+    text-decoration-color: var(--t);
+}
+
+/* menú: solo quedan DOSGES y el botón */
+body.fs-on #menu a span {
+    transform: translateY(100%) !important;
+}
+body.fs-on #menu > *,
+body.fs-on #menu a {
+    pointer-events: none;
+}
+
+/* miniaturas: ocultas, salvo con el visor abierto (entonces, centradas) */
+body.fs-on .miniaturas {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity .5s ease;
+}
+body.fs-on.overlay-open .miniaturas {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+}
+
+/* layout: la columna derecha sale entera por la derecha y las fotos ocupan
+   todo el ancho en dos columnas (las coloca el JS; data-full = las dos) */
+.fullProj.fs-layout .fr1 {
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+}
+.fullProj.fs-layout .fr1 .col-left {
+    flex: 0 0 100%;
+    width: 100%;
+    display: block;
+    position: relative;
+    column-gap: var(--fs-gap); /* el JS lee de aquí el espacio entre fotos */
+}
+.fullProj.fs-layout .fr1 .col-left > .proj_foto {
+    position: absolute;
+}
+.fullProj.fs-layout .fr1 .col-left > .proj_foto img,
+.fullProj.fs-layout .fr1 .col-left > .proj_foto video {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+}
+.fullProj.fs-layout .fr1 .col-right {
+    flex: 0 0 40%;
+    margin-left: var(--margin); /* que no asome por el margen derecho */
+}
+
+@media screen and (max-width: 768px) {
+    #fs-wrap {
+        display: none;
+    }
+}
+
 /* MEDIA QUERIES */
 
 @media screen and (min-width: 1500px) {
@@ -741,7 +1417,7 @@ main #menu-ph #menu-ph-btn-close {
 
 @media screen and (max-width: 1300px) {
     .fr1 {
-        padding: 7rem 9rem 0 9rem;
+        padding: 7rem 6rem 0 6rem;
     }
 }
 
@@ -755,11 +1431,25 @@ main #menu-ph #menu-ph-btn-close {
     
 }
 
-
+@media screen and (min-width: 769px) {
+    .fr1 .col-right .texts {
+        min-height: 0;
+        flex-shrink: 1;
+        overflow: hidden;
+    }
+    .fr1 .col-right .texts.overflowing {
+        /* fundido arriba para que el texto no se corte en seco */
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 2.5rem);
+    }
+}
 
 @media screen and (max-width: 768px) {
     * {
-        font-size: 11pt;
+        font-size: 16pt;
+    }
+    #dosges span, #menu-ph span, #menu span {
+        font-size: 22pt;
     }
     #forscroll {
         height: 160vh;
@@ -769,9 +1459,12 @@ main #menu-ph #menu-ph-btn-close {
         display: block;
     }
     #menu {
+        display: flex;
+        flex-direction: column;
+        pointer-events: auto;
         width: 100%;
         margin: 0;
-        background-color: #222222;
+        background-color: var(--b); /* mismo fondo que la web */
         align-items: flex-start;
         row-gap: .5rem;
         height: 0;
@@ -784,28 +1477,119 @@ main #menu-ph #menu-ph-btn-close {
         overflow: visible;
         text-decoration-color: transparent;
     }
-    #av {
-        margin-bottom: 0;
+    #menu-about {
+        position: static;
+        transform: none;
+        align-items: flex-start;
+        row-gap: .5rem;
     }
-    #index {
-        margin: 2rem;
-        width: 85vw;
+    #projs, #av, #playgr, #abt {
+        margin: 0;
     }
-    #index a span {
-        flex: 0 0 20%;
+
+    /* elementos del desplegable: aparecen / se van en cascada (delays por JS) */
+    #menu #projs, #menu .skill-btn, #menu #av, #menu #playgr,
+    #menu #abt, #menu #menu-about > a {
+        opacity: 0;
+        transition: opacity .4s ease;
     }
-    .index-ph {
+    #menu.items-on #projs, #menu.items-on .skill-btn, #menu.items-on #av,
+    #menu.items-on #playgr, #menu.items-on #abt, #menu.items-on #menu-about > a {
+        opacity: 1;
+    }
+
+    /* desplegable en el mismo orden que el menú de ordenador:
+       PROJECTS, AUDIOVISUAL, las skills (como entradas normales) y ABOUT */
+    #menu > #projs { order: 1; }
+    #menu > #av { order: 2; }
+    #menu > #skill-menu { order: 3; }
+    #menu > #menu-about { order: 4; }
+    /* skills: entre AUDIOVISUAL y ABOUT, en dos columnas y algo más pequeñas */
+    #skill-menu {
+        visibility: hidden;
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        column-gap: 1.5rem;
+        margin: .2rem 0 .3rem 0;
+        font-size: 22pt;
+        padding-left: 1ch; /* el mismo espacio delante que PROJECTS, AUDIOVISUAL y ABOUT */
+    }
+    .skills-col,
+    .skills-col:first-child,
+    .skills-col:last-child {
+        grid-column: auto;
+    }
+    #menu .skill-btn span {
+        font-size: min(16pt, 5.4vw); /* en móviles estrechos baja un poco para que quepan las dos columnas */
+        line-height: 1.5;
+    }
+    #menu.open #skill-menu {
+        visibility: visible;
+    }
+    #menu.open .skill-btn {
+        color: var(--t);
+    }
+    #menu.open .skill-btn.active {
+        text-decoration-color: var(--t);
+    }
+
+    /* HOME EN MÓVIL: gallery con carrusel horizontal */
+    body:not(.proj-open):not(.skill-open) #gallery {
         display: flex;
     }
-    .index-desk {
+    body:not(.proj-open) #topfade {
+        display: block;
+        height: 6rem;
+    }
+    #gallery {
+        padding: 7rem 0 5rem 0;
+        row-gap: 3.2rem;
+    }
+    .g-proj {
+        grid-template-columns: 1fr auto;
+        column-gap: 1rem;
+        row-gap: .5rem;
+        padding-left: 1.5rem;
+    }
+    .g-name {
+        grid-column: 1;
+    }
+    .g-cats {
         display: none;
+    }
+    .g-cat1 {
+        display: flex;
+        grid-column: 2;
+        justify-self: end;
+        padding-right: 1.5rem;
+    }
+    .g-thumbs {
+        grid-column: 1 / -1;
+        overflow-x: auto;
+        overflow-y: hidden;
+        column-gap: 2vw;
+        padding-right: 1.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .g-thumbs::-webkit-scrollbar {
+        display: none;
+    }
+    .g-thumb.v { width: 22vw; }
+    .g-thumb.h { width: 35vw; }
+    #skill-view {
+        padding: 8rem 1.5rem 5rem 1.5rem;
     }
     .fr1 {
         flex-direction: column;
         padding: 2rem;
-        margin: 35rem 0 10rem 0;
+        margin: 35rem 0 5rem 0;
     }
-    .fr1 > div {
+    .fr1 .col-left {
+    width: 100%;
+    }
+    .fr1 .col-right {
         width: 100%;
     }
     .text1 {
@@ -827,6 +1611,9 @@ main #menu-ph #menu-ph-btn-close {
         left: 50%;
         transform: translate(-50%, 50%);
     }
+    .texts span, .credits span {
+        font-size: 15pt;
+    }
     .credits {
         width: auto;
         padding: 0rem 0rem 15rem 3rem;
@@ -837,13 +1624,22 @@ main #menu-ph #menu-ph-btn-close {
     .bte {
         display: none;
     }
+    /* en móvil los proyectos no llevan tira de miniaturas */
+    .miniaturas,
     .miniaturas.show {
-        margin: 6rem auto;
+        display: none !important;
+    }
+    .miniaturas.show {
+        margin: 8rem auto;
         left: 50%;
         transform: translate(-50%, -50%);
         top: auto;
         bottom: 0;
         right: auto;
+    }
+    .miniaturas.show.hide-end {
+        opacity: 0;
+        pointer-events: none;
     }
     .page2 .overlay img, .page2 .overlay video {
         margin-top: -7rem;
@@ -867,23 +1663,115 @@ main #menu-ph #menu-ph-btn-close {
     #pg .ll {
         margin-left: 0%;
     }
-    #audiov .page2 {
-        margin-top: 4rem;
+    body.page-av #menu-about {
+        margin-top: 0;
     }
-    #audiov .fr1 {
+    body.page-av #av {
+        text-decoration-color: transparent; /* el tachado solo con el menú abierto */
+    }
+    /* AV en móvil: texto fijo arriba, vídeos de uno en uno con su ficha */
+    body.page-av #topfade,
+    #av-info-wrap {
         display: none;
     }
-    #av-ph {
+    #av-intro {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 4.6rem 1.5rem 0 1.5rem;
+        color: #fffbf7;
+        line-height: 1.5;
+        z-index: 99;
+        pointer-events: none;
+        transition: opacity .4s ease;
+    }
+    #av-intro.dim {
+        opacity: .5; /* al bajar; al subir vuelve al 100% */
+    }
+    #av-grid-wrap {
+        display: block;
+        padding: 9.5rem 1.5rem 6rem 1.5rem;
+    }
+    #av-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+    /* sin selección: todos en color, al 100% y con el borde gris */
+    .av-item video {
+        filter: none;
+    }
+    .av-item::after {
+        display: none;
+    }
+    body.page-av .av-item,
+    body.page-av .av-item.active,
+    body.page-av .av-item.dim {
+        border-color: #545454;
+    }
+
+    /* ficha bajo cada vídeo */
+    .av-meta {
+        display: block;
+        margin-top: .9rem;
+    }
+    .av-meta .avi-line > span {
+        transform: none; /* aquí no hay animación de entrada */
+    }
+    .av-meta-head {
         display: flex;
-    }
-    .blankspace {
-        height: auto;
-        flex-direction: column;
         justify-content: space-between;
-        margin: 6rem 0;
+        align-items: flex-start;
+        column-gap: 1rem;
     }
-    .blankspace .credits {
-        padding: 7rem 0 10rem 0;
+    .av-meta-head .avi-block {
+        flex: 1;
+    }
+    .av-meta .avi-row {
+        /* --lab lo calcula el JS: la etiqueta más larga visible */
+        grid-template-columns: var(--lab, 5.5rem) 1fr;
+        transition: grid-template-columns .5s ease;
+    }
+    .av-meta.no-anim .avi-row {
+        transition: none;
+    }
+    .av-meta .avi-value {
+        padding-left: 1.4rem;
+    }
+    .av-toggle {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: #fffbf7;
+        font-family: var(--mono);
+        line-height: 1.4;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    /* desplegable: anima de 0 a su altura real */
+    .av-more {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .5s ease;
+    }
+    .av-meta.open .av-more {
+        grid-template-rows: 1fr;
+    }
+    .av-more-inner {
+        overflow: hidden;
+        min-height: 0;
+    }
+    .av-more .avi-block {
+        margin-top: 1.6rem;
+    }
+    .av-more .avi-block:first-child {
+        margin-top: 2.6rem;
+    }
+
+    /* reproductor: todo el ancho menos los márgenes */
+    .av-modal-frame {
+        width: calc(100vw - 3rem);
     }
     #about {
         display: flex;
@@ -968,5 +1856,3 @@ main #menu-ph #menu-ph-btn-close {
         font-size: .8rem;
     }
 }
-
-
