@@ -689,7 +689,8 @@ $(document).ready(function() {
         var isLive = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
         function thumbPath(file) {
             if (THUMBS === 'cloudflare' && isLive) {
-                var abs = new URL(file, location.href).pathname;
+                var u = new URL(file, location.href);
+                var abs = u.pathname + u.search; // con el ?v= del deploy: si cambias la foto, cambia la miniatura
                 return '/cdn-cgi/image/width=' + THUMB_SIZE + ',height=' + THUMB_SIZE + ',fit=scale-down,quality=80' + abs;
             }
             if (THUMBS === 'carpeta') return file.replace(/([^\/]+)$/, 'thumbs/$1');
@@ -698,7 +699,7 @@ $(document).ready(function() {
 
         $('.g-proj').each(function() {
             var $thumbs = $(this).find('.g-thumbs');
-            var files = obtenerMedios($(this).data('project')).filter(f => f.toLowerCase().endsWith('.webp'));
+            var files = obtenerMedios($(this).data('project')).filter(f => /\.webp(\?|#|$)/i.test(f));
 
             var loads = files.map(file => new Promise(resolve => {
                 var img = new Image();
@@ -904,7 +905,7 @@ $(document).ready(function() {
 
         mediaFiles.forEach(file => {
             const $miniaturaDiv = $('<div class="miniatura"></div>');
-            const fileExtension = file.split('.').pop().toLowerCase();
+            const fileExtension = file.split('?')[0].split('.').pop().toLowerCase(); // sin el ?v= del deploy
             
             if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(fileExtension)) {
                 const $img = $(`<img src="${file}" alt="">`);
@@ -1140,11 +1141,11 @@ $(document).ready(function() {
     function overlayStep(dir) {
         var $ov = $('.fullProj:not(.hidden) .overlay');
         var current = $ov.find('img:visible').attr('src') || $ov.find('video:visible').attr('src');
-        var list = obtenerMedios(currentProjectId).filter(f => /\.(jpe?g|png|webp|gif|mp4|webm|mov)$/i.test(f));
+        var list = obtenerMedios(currentProjectId).filter(f => /\.(jpe?g|png|webp|gif|mp4|webm|mov)(\?|#|$)/i.test(f));
         var i = list.indexOf(current);
         if (i < 0 || list.length < 2) return;
         var next = list[(i + dir + list.length) % list.length];
-        showOverlay(next, /\.(mp4|webm|mov)$/i.test(next));
+        showOverlay(next, /\.(mp4|webm|mov)(\?|#|$)/i.test(next));
     }
 
     $(document).on('keydown', function(event) {
@@ -2108,11 +2109,11 @@ $(document).ready(function() {
 
             var $it = $('<div class="sk-item"></div>').attr('data-file', fileName(src));
             // 4º campo 'ON' en un vídeo: lleva botón SOUND ON al pasar por encima
-            if (/^on$/i.test(String(row[3] || '').trim()) && /\.(mp4|webm|mov)$/i.test(src)) $it.attr('data-sound', '1');
+            if (/^on$/i.test(String(row[3] || '').trim()) && /\.(mp4|webm|mov)(\?|#|$)/i.test(src)) $it.attr('data-sound', '1');
             if (showLabel) $('<span class="sk-label"></span>').text('[' + name + ']').appendTo($it);
 
             var media;
-            if (/\.(mp4|webm|mov)$/i.test(src)) {
+            if (/\.(mp4|webm|mov)(\?|#|$)/i.test(src)) {
                 media = document.createElement('video');
                 media.muted = true;
                 media.loop = true;
