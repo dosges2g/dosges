@@ -281,7 +281,7 @@ window.PROJECTS = {
             ['WITH', '_NUMERO28'],
             ['AWARDS', 'ONE SHOW MIAMI 2025 - WEBSITE: BRONZE']
         ],
-        media: [
+        media: [ 
             'https://media.dosges.work/media/projects/bigtoys/bigtoys_in_1.mp4',
             'media/projects/bigtoys/bigtoys_in_2.webp',
             'https://media.dosges.work/media/projects/bigtoys/bigtoys_in_3.mp4',
