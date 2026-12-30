@@ -82,7 +82,7 @@ window.AV_PROJECTS = [
         ]
     },
     {
-        clip: 'media/av/av_ctz.mp4',
+        clip: 'https://media.dosges.work/media/av/av_ctz.mp4',
         link: 'https://www.instagram.com/reel/CzMWsO8i4TU/',
         info: [
             ['NAME', 'UNIVERSO CORTÁZAR'],
@@ -97,7 +97,7 @@ window.AV_PROJECTS = [
         credits: []
     },
     {
-        clip: 'media/av/av_umc.mp4',
+        clip: 'https://media.dosges.work/media/av/av_umc.mp4',
         link: 'https://youtu.be/f5N_nlMGm6I',
         embed: false, // la música tiene reclamación de derechos: YouTube no deja verlo insertado
         info: [
@@ -114,7 +114,7 @@ window.AV_PROJECTS = [
         credits: []
     },
     {
-        clip: 'media/av/av_vg.mp4',
+        clip: 'https://media.dosges.work/media/av/av_vg.mp4',
         info: [
             ['NAME', 'OK, THX.'],
             ['PERSONAL']
@@ -128,7 +128,7 @@ window.AV_PROJECTS = [
         credits: []
     },
     {
-        clip: 'media/projects/carrot/carrot_in_7.mp4',
+        clip: 'https://media.dosges.work/media/projects/carrot/carrot_in_7.mp4',
         info: [
             ['NAME', 'ENJOY REAL FOOD'],
             ['CLIENT', 'CARROT']
@@ -237,7 +237,7 @@ window.AV_PROJECTS = [
         ]
     },
     {
-        clip: 'media/av/av_bibo.mp4',
+        clip: 'https://media.dosges.work/media/av/av_bibo.mp4',
         link: 'https://vimeo.com/1034012529',
         info: [
             ['NAME', 'BREATHE IN, BREATHE OUT'],

@@ -132,7 +132,7 @@ window.SKILLS = {
         ['media/projects/carrot/carrot_in_5.mp4', 4, 'CARROT'],
         ['media/projects/carrot/carrot_teaser2.mp4', 4, 'CARROT'],
         ['media/projects/carrot/carrot_teaser3.mp4', 4, 'CARROT'],
-        ['media/projects/madame/madame_1.mp4', 12, 'MADAME', 'ON'],
+        ['https://media.dosges.work/media/projects/madame/madame_1.mp4', 12, 'MADAME', 'ON'],
         ['media/projects/madame/madame_2.mp4', 4, 'MADAME'],
         ['media/projects/madame/madame_3.mp4', 4, 'MADAME'],
         ['media/projects/madame/madame_4.mp4', 4, 'MADAME'],

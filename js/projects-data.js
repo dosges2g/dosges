@@ -57,7 +57,7 @@ window.PROJECTS = {
         ],
         media: [
             'media/projects/maschera/maschera_in_1.webp',
-            'media/projects/maschera/maschera_in_1b.gif',
+            'https://media.dosges.work/media/projects/maschera/maschera_in_1b.gif',
             'https://media.dosges.work/media/projects/maschera/maschera_in_2.mp4',
             'media/projects/maschera/maschera_in_3.webp',
             'media/projects/maschera/maschera_in_4.webp',
@@ -65,8 +65,8 @@ window.PROJECTS = {
             'media/projects/maschera/maschera_in_6.mp4',
             'media/projects/maschera/maschera_in_7.webp',
             'media/projects/maschera/maschera_in_8.webp',
-            'media/projects/maschera/maschera_in_8.mp4',
-            'media/projects/maschera/maschera_in_8b.mp4',
+            'https://media.dosges.work/media/projects/maschera/maschera_in_8.mp4',
+            'https://media.dosges.work/media/projects/maschera/maschera_in_8b.mp4',
             'media/projects/maschera/maschera_in_9.webp',
             'media/projects/maschera/maschera_in_9.mp4',
             'media/projects/maschera/maschera_in_9b.mp4',
@@ -78,7 +78,7 @@ window.PROJECTS = {
             'media/projects/maschera/maschera_in_13.webp',
             'media/projects/maschera/maschera_in_14.webp',
             'media/projects/maschera/maschera_in_15.webp',
-            'media/projects/maschera/maschera_in_13.mp4'
+            'https://media.dosges.work/media/projects/maschera/maschera_in_13.mp4'
         ]
     },
 
@@ -141,16 +141,16 @@ window.PROJECTS = {
             'https://media.dosges.work/media/projects/canva/01.mp4',
             'media/projects/canva/02.webp',
             'media/projects/canva/03.webp',
-            'media/projects/canva/04.mp4',
+            'https://media.dosges.work/media/projects/canva/04.mp4',
             'media/projects/canva/05.webp',
-            'media/projects/canva/06.mp4',
-            'media/projects/canva/07.mp4',
-            'media/projects/canva/08.mp4',
+            'https://media.dosges.work/media/projects/canva/06.mp4',
+            'https://media.dosges.work/media/projects/canva/07.mp4',
+            'https://media.dosges.work/media/projects/canva/08.mp4',
             'https://media.dosges.work/media/projects/canva/10.mp4',
-            'media/projects/canva/11.mp4',
-            'media/projects/canva/12.mp4',
-            'media/projects/canva/13.mp4',
-            'media/projects/canva/11.mp4',
+            'https://media.dosges.work/media/projects/canva/11.mp4',
+            'https://media.dosges.work/media/projects/canva/12.mp4',
+            'https://media.dosges.work/media/projects/canva/13.mp4',
+            'https://media.dosges.work/media/projects/canva/11.mp4',
             'media/projects/canva/15.webp',
         ]
     },
@@ -175,12 +175,12 @@ window.PROJECTS = {
             ['ROLE', 'ART DIRECTION, CREATIVE CREW, DESIGNER & ARTWORKER']
         ],
         media: [
-            'media/projects/udit/udit_in_1.mp4',
+            'https://media.dosges.work/media/projects/udit/udit_in_1.mp4',
             'media/projects/udit/udit_in_2.webp',
             'media/projects/udit/udit_in_3.webp',
-            'media/projects/udit/udit_in_4.mp4',
+            'https://media.dosges.work/media/projects/udit/udit_in_4.mp4',
             'media/projects/udit/udit_in_5.webp',
-            'media/projects/udit/udit_in_7.mp4',
+            'https://media.dosges.work/media/projects/udit/udit_in_7.mp4',
             'media/projects/udit/udit_in_8.webp',
             'media/projects/udit/udit_in_9.webp',
             'media/projects/udit/udit_in_10.mp4',
@@ -282,15 +282,15 @@ window.PROJECTS = {
             ['AWARDS', 'ONE SHOW MIAMI 2025 - WEBSITE: BRONZE']
         ],
         media: [
-            'media/projects/bigtoys/bigtoys_in_1.mp4',
+            'https://media.dosges.work/media/projects/bigtoys/bigtoys_in_1.mp4',
             'media/projects/bigtoys/bigtoys_in_2.webp',
             'https://media.dosges.work/media/projects/bigtoys/bigtoys_in_3.mp4',
-            'media/projects/bigtoys/bigtoys_in_4.mp4',
+            'https://media.dosges.work/media/projects/bigtoys/bigtoys_in_4.mp4',
             'media/projects/bigtoys/bigtoys_in_5.webp',
             'media/projects/bigtoys/bigtoys_in_6.webp',
-            'media/projects/bigtoys/bigtoys_in_7.mp4',
+            'https://media.dosges.work/media/projects/bigtoys/bigtoys_in_7.mp4',
             'media/projects/bigtoys/bigtoys_in_8.webp',
-            'media/projects/bigtoys/bigtoys_in_9.mp4'
+            'https://media.dosges.work/media/projects/bigtoys/bigtoys_in_9.mp4'
         ]
     },
 

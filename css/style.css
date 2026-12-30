@@ -13,7 +13,6 @@
 
 
 
-
 * {
     font-family:var(--mono);
     margin: 0;
@@ -1039,9 +1038,12 @@ html.av-modal-on body {
     color: #c9c9c9;
     mix-blend-mode: difference;
 }
+.ab-head {
+    display: contents; /* en ordenador no existe: sus hijos se colocan como siempre */
+}
 .ontop2 {
     position: absolute;
-    left: calc(17vw + 29%);
+    left: calc(15vw + 30%); /* un pelín a la derecha, aún encima de la foto */
     height: 4.4rem;
     justify-content: center;
     display: flex;
@@ -1049,11 +1051,11 @@ html.av-modal-on body {
     row-gap: .5rem;
 }
 #about .ontop2 span {
-    font-family: 'light';
+    font-family: 'mid';
     font-size: 1.2rem;
 }
 .ab-ontop .proj_txts:first-child {
-    left: 27%;
+    left: 5%;
     position: absolute;
 }
 .ab-info{
@@ -1106,6 +1108,34 @@ body:has(#about)::before {
 }
 #about .gito i path {
     fill: #fff;
+}
+/* MAIL e INSTA (ordenador): debajo de ABOUT, separados unas 5 veces la altura
+   de la palabra ABOUT. Se bajan con transform para que ABOUT no se mueva de su sitio. */
+@media screen and (min-width: 769px) {
+    #menu-about > a:not(#abt) {
+        transform: translateY(5.5rem);
+    }
+}
+/* flechitas de MAIL e INSTA en el menú del about */
+#menu-about > a:has(.ab-arrow) {
+    display: flex;
+    align-items: center;
+}
+#menu-about .abtlinks {
+    margin: 0;
+}
+#menu-about .ab-arrow {
+    display: block;
+    width: .5rem;
+    margin-left: .3rem;
+}
+#menu-about .ab-arrow svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+#menu-about .ab-arrow path {
+    fill: currentColor;
 }
 .abtlinks {
     text-decoration: underline;
@@ -1445,11 +1475,19 @@ body.fs-on.overlay-open .miniaturas {
 }
 
 @media screen and (max-width: 768px) {
+    /* MÓVIL: tamaños y márgenes más ajustados
+       (el tamaño base también fija el rem, así que todo lo que va en rem se reduce con él) */
+    :root {
+        --margin: 1rem;
+    }
     * {
-        font-size: 16pt;
+        font-size: 10.5pt;
     }
     #dosges span, #menu-ph span, #menu span {
-        font-size: 22pt;
+        font-size: 14pt;
+    }
+    #dosges, #menu-ph {
+        margin: var(--margin);
     }
     #forscroll {
         height: 160vh;
@@ -1510,9 +1548,9 @@ body.fs-on.overlay-open .miniaturas {
         display: grid;
         grid-template-columns: auto auto;
         justify-content: start;
-        column-gap: 1.5rem;
-        margin: .2rem 0 .3rem 0;
-        font-size: 22pt;
+        column-gap: 1.2rem;
+        margin: .1rem 0 .2rem 0;
+        font-size: 14pt;
         padding-left: 1ch; /* el mismo espacio delante que PROJECTS, AUDIOVISUAL y ABOUT */
     }
     .skills-col,
@@ -1521,7 +1559,7 @@ body.fs-on.overlay-open .miniaturas {
         grid-column: auto;
     }
     #menu .skill-btn span {
-        font-size: min(16pt, 5.4vw); /* en móviles estrechos baja un poco para que quepan las dos columnas */
+        font-size: 10.5pt;
         line-height: 1.5;
     }
     #menu.open #skill-menu {
@@ -1543,14 +1581,14 @@ body.fs-on.overlay-open .miniaturas {
         height: 6rem;
     }
     #gallery {
-        padding: 7rem 0 5rem 0;
-        row-gap: 3.2rem;
+        padding: 6rem 0 4rem 0;
+        row-gap: 2.6rem;
     }
     .g-proj {
         grid-template-columns: 1fr auto;
         column-gap: 1rem;
-        row-gap: .5rem;
-        padding-left: 1.5rem;
+        row-gap: .45rem;
+        padding-left: var(--margin);
     }
     .g-name {
         grid-column: 1;
@@ -1562,28 +1600,28 @@ body.fs-on.overlay-open .miniaturas {
         display: flex;
         grid-column: 2;
         justify-self: end;
-        padding-right: 1.5rem;
+        padding-right: var(--margin);
     }
     .g-thumbs {
         grid-column: 1 / -1;
         overflow-x: auto;
         overflow-y: hidden;
-        column-gap: 2vw;
-        padding-right: 1.5rem;
+        column-gap: 1.5vw;
+        padding-right: var(--margin);
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
     }
     .g-thumbs::-webkit-scrollbar {
         display: none;
     }
-    .g-thumb.v { width: 22vw; }
-    .g-thumb.h { width: 35vw; }
+    .g-thumb.v { width: 17vw; }
+    .g-thumb.h { width: 27vw; }
     #skill-view {
-        padding: 8rem 1.5rem 5rem 1.5rem;
+        padding: 6.5rem var(--margin) 4rem var(--margin);
     }
     .fr1 {
         flex-direction: column;
-        padding: 2rem;
+        padding: var(--margin);
         margin: 35rem 0 5rem 0;
     }
     .fr1 .col-left {
@@ -1612,11 +1650,17 @@ body.fs-on.overlay-open .miniaturas {
         transform: translate(-50%, 50%);
     }
     .texts span, .credits span {
-        font-size: 15pt;
+        font-size: 10.5pt;
     }
     .credits {
         width: auto;
-        padding: 0rem 0rem 15rem 3rem;
+        padding: 0 0 12rem 0;
+    }
+    /* SOUND ON / OFF más pequeño en móvil */
+    #sound-btn,
+    #sk-sound {
+        font-size: .75rem;
+        padding: .4rem .6rem;
     }
     .bte-ph {
         display: block;
@@ -1680,7 +1724,7 @@ body.fs-on.overlay-open .miniaturas {
         top: 0;
         left: 0;
         right: 0;
-        padding: 4.6rem 1.5rem 0 1.5rem;
+        padding: 3.8rem var(--margin) 0 var(--margin);
         color: #fffbf7;
         line-height: 1.5;
         z-index: 99;
@@ -1692,11 +1736,12 @@ body.fs-on.overlay-open .miniaturas {
     }
     #av-grid-wrap {
         display: block;
-        padding: 9.5rem 1.5rem 6rem 1.5rem;
+        padding: 8rem var(--margin) 5rem var(--margin);
+        overflow-x: hidden;
     }
     #av-grid {
-        grid-template-columns: 1fr;
-        gap: 3.5rem;
+        grid-template-columns: minmax(0, 1fr); /* que nada pueda ensanchar la columna */
+        gap: 3rem;
     }
     /* sin selección: todos en color, al 100% y con el borde gris */
     .av-item video {
@@ -1718,6 +1763,7 @@ body.fs-on.overlay-open .miniaturas {
     }
     .av-meta .avi-line > span {
         transform: none; /* aquí no hay animación de entrada */
+        white-space: normal; /* los textos largos (premios, títulos) bajan de línea */
     }
     .av-meta-head {
         display: flex;
@@ -1730,7 +1776,7 @@ body.fs-on.overlay-open .miniaturas {
     }
     .av-meta .avi-row {
         /* --lab lo calcula el JS: la etiqueta más larga visible */
-        grid-template-columns: var(--lab, 5.5rem) 1fr;
+        grid-template-columns: var(--lab, 5.5rem) minmax(0, 1fr);
         transition: grid-template-columns .5s ease;
     }
     .av-meta.no-anim .avi-row {
@@ -1771,69 +1817,94 @@ body.fs-on.overlay-open .miniaturas {
 
     /* reproductor: todo el ancho menos los márgenes */
     .av-modal-frame {
-        width: calc(100vw - 3rem);
+        width: calc(100vw - 2 * var(--margin));
     }
+    /* ABOUT EN MÓVIL: todo en una columna y en orden de lectura,
+       sin capas fijas encima ni textos en "diferencia" (en iPhone no se mezclan bien
+       y se quedaban casi blancos) */
     #about {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
+        height: auto;
+        padding: 30vh var(--margin) 3rem var(--margin); /* el 30% de arriba libre al entrar */
+        padding-top: 30svh;
     }
-    #about .proj_foto {
-        width: 58vw;
-        margin-top: 60%;
-        position: sticky;
-        top: 7rem;
-        left: auto;
+    /* Al hacer scroll: DOSGES y la hora se quedan fijos arriba (top de .ab-ontop),
+       la foto sigue subiendo hasta la mitad de DOSGES (top de la foto) y se queda ahí.
+       DOSGES y la hora van en "diferencia" sobre la foto, y el texto pasa por encima de todo. */
+    .ab-head {
+        display: contents;
+    }
+    #about span, #about a {
+        font-size: .8rem;
+    }
+    #about .imprint {
+        display: none;
     }
     .ab-ontop {
-        flex-direction: column;
-        top: 12%;
-    }
-    .ontop2 {
-        position: fixed;
+        order: 1;
+        position: sticky;
+        top: 3.2rem;                 /* el pequeño margen bajo DOSGES / MENU */
+        z-index: 2;
         mix-blend-mode: difference;
-        top: 9%;
-        left: 50%;
-        transform: translate(-50%, 50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: .3rem;
+    }
+    .ab-ontop .proj_txts:first-child,
+    .ontop2 {
+        position: static;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: auto;
+        height: auto;
+        mix-blend-mode: normal;
     }
     #about .ab-ontop a {
         display: flex;
         justify-content: center;
-        width: 100%;
-    }
-    .ab-ontop .proj_txts:first-child {
-        left: auto;
-        width: 100%;
-        position: fixed;
-        mix-blend-mode: difference;
-        top: 6%;
-        transform: translate(-50%, 50%);
     }
     #about .ab-ontop span {
-        position: relative;
+        position: static;
+        top: auto;
         font-size: 2.7rem;
-        top: 9%;
+        color: #c9c9c9;              /* en diferencia: sobre el fondo se ve casi negro */
+        mix-blend-mode: normal;
     }
     #about .ab-ontop .ontop2 span {
         font-size: 1rem;
-        position: relative;
-        top: 15%;
+    }
+    #about .proj_foto {
+        order: 2;
+        position: sticky;
+        top: 4.75rem;                /* 3.2rem + media altura de DOSGES: se para en su mitad */
+        z-index: 1;
+        width: 55vw;
+        margin: 1.4rem auto 0 auto;
+        left: auto;
     }
     .ab-info {
-        flex-direction: column;
-        row-gap: 6rem;
-        padding: 3rem;
-        position: absolute;
-        top: 65%;
-        width: 100%;
-    }
-    .ab-left {
         order: 3;
+        position: relative;
+        z-index: 2;                  /* por encima de DOSGES, la hora y la foto */
+        width: 100%;
+        flex-direction: column;
+        row-gap: 3rem;
+        padding: 1.6rem 0 0 0;
+        /* la diferencia va en el bloque entero y no en cada texto:
+           en iPhone, aplicada a cada texto suelto no mezcla y se quedaba casi blanco */
+        mix-blend-mode: difference;
     }
     .ab-left, .ab-center, .ab-right {
         width: 100%;
-        flex: 0 0 0;
+        flex: none;
     }
+    .ab-center { order: 1; }
+    .ab-right { order: 2; }
+    .ab-left { order: 3; }
     .ab-bottom {
         display: block;
     }
@@ -1842,17 +1913,24 @@ body.fs-on.overlay-open .miniaturas {
         display: flex;
         flex-direction: column;
     }
+    .ab-bottom.imp {
+        order: 5;
+    }
     .gito {
         display: flex;
         flex-direction: row;
     }
-    .ab-bottom {
-        order: 5;
+    #about .ab-info span,
+    #about .gito i {
+        mix-blend-mode: normal;
     }
-    #about .imprint {
-        display: none;
+    #about .ab-info span {
+        color: #fff;                 /* sobre el fondo se ve casi negro; sobre la foto, invertido */
     }
-    #about span, #about a {
-        font-size: .8rem;
+    #about .gito i path {
+        fill: #fff;
+    }
+    #about .imp span {
+        color: #757575;              /* sobre el fondo se ve gris, como antes */
     }
 }

@@ -281,6 +281,7 @@ $(document).ready(function() {
                     $(window).on("scroll", function() {
                         var $colLeft = $(".col-left");
                         var $colRight = $(".col-right");
+                        if (!$colLeft.length) return; // (en el about no hay columnas)
 
                         var rect = $colLeft[0].getBoundingClientRect();
                         var windowHeight = $(window).height();
@@ -292,26 +293,10 @@ $(document).ready(function() {
                         }
                     });
                 } else {
+                    // móvil: el about va en una columna normal (CSS), sin nada fijo
                     $('#about .ab-ontop span').css('position', '');
                     $('.ontop2').css('height', '');
-
-                    var $projFoto = $('#about .proj_foto'); 
-                    var stickyTop = $projFoto.offset().top;
-                    $(window).on('scroll', function() {
-                        var scrollTop = $(this).scrollTop(); 
-
-                        if (scrollTop >= stickyTop) {
-                            $projFoto.css({
-                                'position': 'fixed', 
-                                'margin-top': '0' 
-                            });
-                        } else {
-                            $projFoto.css({
-                                'position': 'sticky',
-                                'margin-top': '60%'
-                            });
-                        }
-                    });
+                    $('#about .proj_foto').css({ position: '', marginTop: '' });
                 }
             } applyFixedPosition();
 
@@ -1643,6 +1628,19 @@ $(document).ready(function() {
 
     setInterval(updateTime, 1000);
     updateTime();
+
+
+    // LAST EDITED: Cloudflare cambia %%LAST_EDITED%% por la fecha de cada deploy.
+    // Si se ve la web sin pasar por Cloudflare (en local), pone la fecha de hoy.
+    (function() {
+        var M = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        var d = new Date();
+        var today = M[d.getMonth()] + '.' + ('0' + d.getDate()).slice(-2) + '.' + d.getFullYear();
+        $('span').each(function() {
+            if (this.textContent.indexOf('%%LAST_EDITED%%') > -1)
+                this.textContent = this.textContent.replace('%%LAST_EDITED%%', today);
+        });
+    })();
     
    
 
@@ -2509,7 +2507,10 @@ $(document).ready(function() {
         return null;
     }
     var mouseX = -1, mouseY = -1;
+    // en móvil (sin ratón) el botón solo sale al tocar el vídeo, nunca al hacer scroll
+    var soundHover = window.matchMedia('(hover: hover)');
     $(document).on('mousemove', function(e) {
+        if (!soundHover.matches) return;
         mouseX = e.clientX; mouseY = e.clientY;
         if (e.target === $skSound[0]) { if (skSoundVid) showSkSound(skSoundVid); return; }
         var v = soundVideoAt(e.target);
@@ -2517,7 +2518,7 @@ $(document).ready(function() {
     });
     // al hacer scroll con el ratón quieto, mira qué vídeo queda debajo
     $(window).on('scroll', function() {
-        if (mouseX < 0 || !(currentSkill || currentProjectId)) return;
+        if (!soundHover.matches || mouseX < 0 || !(currentSkill || currentProjectId)) return;
         var el = document.elementFromPoint(mouseX, mouseY);
         if (el === $skSound[0]) return;
         var v = soundVideoAt(el);
